@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TruthCheck | 求真网</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            font-family: "Inter", system-ui, -apple-system, sans-serif;
+            background-color: #0b0f17;
+            color: #e4e8f0;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #6c5ce7 0%, #00d2ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #6c5ce7 0%, #00d2ff 100%);
+            transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .btn-icon {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-icon:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .lang-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+        }
+
+        .lang-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.5);
+        }
+
+        .drag-over {
+            border-color: #6C5CE7 !important;
+            background: rgba(108, 92, 231, 0.1) !important;
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.3);
+        }
+
+        .drop-zone {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .upload-preview {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInStep 0.3s ease-out;
+        }
+
+        @keyframes fadeInStep {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-wave {
+            animation: wave 0.6s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: scaleY(0.5);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        .step-dot.active {
+            background: linear-gradient(135deg, #6c5ce7 0%, #00d2ff 100%);
+            transform: scale(1.3);
+            box-shadow: 0 0 8px rgba(108, 92, 231, 0.6);
+        }
+
+        /* ===== 背景渐变动画 ===== */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .gradient-orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.4) 0%, transparent 70%);
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .gradient-orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.3) 0%, transparent 70%);
+            top: 50%;
+            right: -150px;
+            animation-delay: -5s;
+        }
+
+        .gradient-orb-3 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.25) 0%, transparent 70%);
+            bottom: -200px;
+            left: 30%;
+            animation-delay: -10s;
+        }
+
+        .gradient-orb-4 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.2) 0%, transparent 70%);
+            top: 30%;
+            left: 50%;
+            animation-delay: -15s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(0, -100px) scale(0.9);
+            }
+
+            75% {
+                transform: translate(-50px, -50px) scale(1.05);
+            }
+        }
+
+        /* ===== 滚动动画 ===== */
+        .scroll-reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-reveal.reveal-animation {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-reveal-left {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-reveal-left.reveal-animation {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .scroll-reveal-left.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-reveal-right {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-reveal-right.reveal-animation {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .scroll-reveal-right.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-reveal-scale {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-reveal-scale.reveal-animation {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .scroll-reveal-scale.revealed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ===== Card Hover效果 ===== */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                0 0 40px rgba(108, 92, 231, 0.15);
+        }
+
+        .card-hover-glow::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.5), rgba(0, 210, 255, 0.5));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card-hover-glow:hover::before {
+            opacity: 1;
+        }
+
+        /* ===== 按钮动画 ===== */
+        .btn-analyze {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #6c5ce7 0%, #a855f7 50%, #00d2ff 100%);
+            background-size: 200% 200%;
+        }
+
+        .btn-analyze:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(108, 92, 231, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            background-position: 100% 100%;
+        }
+
+        .btn-analyze:active {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-analyze::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-analyze:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            border-color: rgba(108, 92, 231, 0.5);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(0);
+        }
+
+        /* ===== 玻璃效果增强 ===== */
+        .glass-enhanced {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.85) 0%, rgba(30, 41, 59, 0.75) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.9) 0%, rgba(11, 15, 23, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ===== 语言选择器样式 ===== */
+        .lang-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='h-4 w-4' viewBox='0 0 20 20' fill='%239CA3AF'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-color: rgba(17, 24, 39, 0.8);
+        }
+
+        .lang-select option {
+            background-color: #111827;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+        }
+
+        .lang-select option:checked {
+            background-color: #6C5CE7;
+            color: #ffffff;
+        }
+
+        /* ===== Logo动画 ===== */
+        .logo-container {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo-container:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo-container:hover .logo-icon {
+            box-shadow: 0 0 30px rgba(108, 92, 231, 0.5);
+            transform: rotate(10deg);
+        }
+
+        /* ===== 统计数字动画 ===== */
+        .stat-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(17, 24, 39, 0.95);
+        }
+
+        /* ===== 输入框动画 ===== */
+        .input-animate {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .input-animate:focus {
+            border-color: rgba(108, 92, 231, 0.6);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15),
+                0 4px 20px rgba(108, 92, 231, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ===== 结果卡片动画 ===== */
+        .result-card {
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== 进度环动画 ===== */
+        .score-ring {
+            animation: ringDraw 1.5s ease-out forwards;
+            stroke-dashoffset: 282.7;
+        }
+
+        @keyframes ringDraw {
+            to {
+                stroke-dashoffset: 22.6;
+            }
+        }
+
+        /* ===== 输入类型按钮动画 ===== */
+        .input-type-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .input-type-btn:hover {
+            background: rgba(108, 92, 231, 0.15);
+            border-color: rgba(108, 92, 231, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .input-type-btn.active {
+            background: rgba(108, 92, 231, 0.2);
+            border-color: rgba(108, 92, 231, 0.5);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(108, 92, 231, 0.2);
+        }
+
+        /* ===== 引用来源卡片 ===== */
+        .source-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .source-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            background: rgba(11, 15, 23, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .source-card:hover .source-link {
+            color: #60a5fa;
+        }
+
+        .source-link {
+            transition: color 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+    <!-- 背景渐变动画 -->
+    <div class="gradient-bg">
+        <div class="gradient-orb gradient-orb-1"></div>
+        <div class="gradient-orb gradient-orb-2"></div>
+        <div class="gradient-orb gradient-orb-3"></div>
+        <div class="gradient-orb gradient-orb-4"></div>
+    </div>
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div
+                        class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6C5CE7] to-[#00D2FF] flex items-center justify-center shadow-lg shadow-[#6C5CE7]/25 group-hover:shadow-[#6C5CE7]/40 transition-shadow">
+                        <span class="text-white font-bold text-lg">T</span>
+                    </div>
+                    <span class="text-xl font-semibold text-white">TruthCheck</span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#" class="nav-link text-gray-400 font-medium">首页</a>
+                    <a href="#" class="nav-link text-gray-400 font-medium">分析</a>
+                    <a href="#" class="nav-link text-gray-400 font-medium">报告</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <button id="themeToggle" class="btn-icon p-2.5 rounded-lg text-gray-400 hover:text-white"
+                        aria-label="切换主题">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <button id="mobileMenuBtn"
+                        class="md:hidden btn-icon p-2.5 rounded-lg text-gray-400 hover:text-white" aria-label="打开菜单">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+
+                    <select id="languageSwitcher"
+                        class="lang-select bg-white/10 text-white text-sm font-medium rounded-lg px-3 py-2.5 pr-8 border border-white/10 hover:border-white/20">
+                        <option value="zh-CN">中文</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="mobileMenu" class="md:hidden mt-4 pt-4 border-t border-white/10 hidden">
+                <nav class="flex flex-col gap-3">
+                    <a href="#" class="text-gray-400 hover:text-white font-medium py-2">首页</a>
+                    <a href="#" class="text-gray-400 hover:text-white font-medium py-2">分析</a>
+                    <a href="#" class="text-gray-400 hover:text-white font-medium py-2">报告</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <section class="min-h-screen flex flex-col justify-center items-center px-6 pt-8 pb-16">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight scroll-reveal">
+                    <span class="text-white">从噪音中</span>
+                    <span class="gradient-text">分离真相</span>
+                    <span class="text-white">。</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-gray-400 mb-12 max-w-2xl mx-auto scroll-reveal"
+                    style="transition-delay: 0.1s">
+                    AI驱动的信息真实性验证平台，帮助您辨别育儿、健康、教育等领域的网络信息。
+                </p>
+
+                <div class="relative max-w-3xl mx-auto scroll-reveal-scale" style="transition-delay: 0.2s">
+                    <div id="dropZone" class="drop-zone glass rounded-2xl p-2 cursor-pointer card-hover">
+                        <input type="file" id="fileInput" class="hidden" accept=".txt,.md" />
+                        <div class="flex flex-col items-center justify-center py-8">
+                            <div
+                                class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#6C5CE7]/20 to-[#00D2FF]/20 flex items-center justify-center mb-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#6C5CE7]" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                </svg>
+                            </div>
+                            <p class="text-gray-300 font-medium mb-2">拖拽文件到此处上传</p>
+                            <p class="text-gray-500 text-sm">支持 .txt, .md, .pdf, .docx 文件，或直接粘贴文本</p>
+                            <button id="browseBtn"
+                                class="mt-4 px-4 py-2 rounded-lg bg-white/10 text-gray-300 text-sm hover:bg-white/20 transition-colors border border-white/10">
+                                浏览文件
+                            </button>
+                        </div>
+                        <textarea id="claimInput"
+                            class="w-full h-48 p-5 rounded-xl bg-[#0B0F17]/80 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-[#6C5CE7]/50 focus:ring-1 focus:ring-[#6C5CE7]/30 resize-none transition-all text-base leading-relaxed mt-2 input-animate"
+                            placeholder="在此粘贴任何声明、文章、网址或视频标题..."></textarea>
+                    </div>
+
+                    <div id="uploadPreview"
+                        class="hidden mt-4 p-4 rounded-xl bg-green-500/10 border border-green-500/30 upload-preview">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                <span class="text-green-400 text-sm font-medium" id="uploadFileName">文件上传成功</span>
+                            </div>
+                            <button id="clearUpload" class="text-gray-400 hover:text-white text-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 mt-4">
+                        <button
+                            class="input-type-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-white/10 transition-colors border border-white/10"
+                            data-type="text">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline mr-2" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                            <span class="btn-text">文字</span>
+                        </button>
+                        <button
+                            class="input-type-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-white/10 transition-colors border border-white/10"
+                            data-type="url">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline mr-2" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                            <span class="btn-text">网址</span>
+                        </button>
+                        <button
+                            class="input-type-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-white/10 transition-colors border border-white/10"
+                            data-type="article">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline mr-2" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span class="btn-text">文章</span>
+                        </button>
+                        <button
+                            class="input-type-btn px-4 py-2 rounded-lg text-sm font-medium text-gray-400 hover:text-white hover:bg-white/10 transition-colors border border-white/10"
+                            data-type="video">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline mr-2" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="btn-text">视频标题</span>
+                        </button>
+                    </div>
+
+                    <div class="flex justify-center mt-8 scroll-reveal" style="transition-delay: 0.3s">
+                        <button id="analyzeBtn"
+                            class="group relative px-10 py-4 rounded-xl text-white font-semibold text-lg overflow-hidden transition-all btn-analyze">
+                            <span class="relative z-10 flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                <span class="btn-text">分析声明</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <p class="text-sm text-gray-500 mt-6 scroll-reveal" style="transition-delay: 0.4s">
+                        我们不对抗内容。我们只澄清事实。
+                    </p>
+
+                    <div id="analysisAnimation" class="hidden mt-8 scroll-reveal-scale">
+                        <div class="glass rounded-2xl p-8 max-w-xl mx-auto">
+                            <div class="flex items-center justify-center mb-6">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-gradient-to-br from-[#6C5CE7] to-[#00D2FF] flex items-center justify-center animate-pulse">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="text-center mb-8">
+                                <h3 class="text-lg font-semibold text-white mb-2" id="analysisTitle">AI分析中...</h3>
+                                <p class="text-[#6C5CE7] font-medium text-xl animate-fade-in" id="analysisStep">
+                                    Thinking...</p>
+                            </div>
+
+                            <div class="flex justify-center gap-3 mb-6">
+                                <div class="step-dot w-3 h-3 rounded-full bg-white/20 transition-all duration-300"
+                                    data-step="1"></div>
+                                <div class="step-dot w-3 h-3 rounded-full bg-white/20 transition-all duration-300"
+                                    data-step="2"></div>
+                                <div class="step-dot w-3 h-3 rounded-full bg-white/20 transition-all duration-300"
+                                    data-step="3"></div>
+                                <div class="step-dot w-3 h-3 rounded-full bg-white/20 transition-all duration-300"
+                                    data-step="4"></div>
+                                <div class="step-dot w-3 h-3 rounded-full bg-white/20 transition-all duration-300"
+                                    data-step="5"></div>
+                            </div>
+
+                            <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                                <div id="progressBar"
+                                    class="h-full bg-gradient-to-r from-[#6C5CE7] to-[#00D2FF] transition-all duration-1000"
+                                    style="width: 0%"></div>
+                            </div>
+
+                            <div class="flex justify-center gap-2 mt-4">
+                                <div class="w-1 h-6 bg-[#6C5CE7] animate-wave"></div>
+                                <div class="w-1 h-6 bg-[#6C5CE7] animate-wave" style="animation-delay: 0.1s"></div>
+                                <div class="w-1 h-6 bg-[#6C5CE7] animate-wave" style="animation-delay: 0.2s"></div>
+                                <div class="w-1 h-6 bg-[#6C5CE7] animate-wave" style="animation-delay: 0.3s"></div>
+                                <div class="w-1 h-6 bg-[#6C5CE7] animate-wave" style="animation-delay: 0.4s"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="analysisResult" class="hidden mt-8">
+                        <div class="glass rounded-2xl p-8 max-w-4xl mx-auto animate-fade-in result-card card-hover">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-xl font-semibold text-white" id="resultTitle">分析结果</h3>
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-sm font-medium"
+                                        id="verifiedBadge">已验证</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#0B0F17]/50 rounded-xl p-4 mb-6">
+                                <p class="text-gray-300 text-sm" id="originalClaimLabel">原始声明:</p>
+                                <p class="text-white mt-1" id="resultClaim">...</p>
+                            </div>
+
+                            <div class="grid md:grid-cols-12 gap-6 mb-6">
+                                <!-- 左侧：真实性评分 -->
+                                <div class="md:col-span-4">
+                                    <div
+                                        class="bg-[#0B0F17]/50 rounded-xl p-6 h-full flex flex-col items-center justify-center card-hover">
+                                        <p class="text-gray-400 text-sm mb-3" id="authenticityScoreLabel">真实性评分</p>
+                                        <div class="relative w-32 h-32 flex items-center justify-center mb-4">
+                                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                                <circle cx="50" cy="50" r="45" fill="none"
+                                                    stroke="rgba(255,255,255,0.1)" stroke-width="8" />
+                                                <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient)"
+                                                    stroke-width="8" stroke-dasharray="282.7" stroke-dashoffset="22.6"
+                                                    stroke-linecap="round" class="score-ring" />
+                                                <defs>
+                                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                        <stop offset="0%" style="stop-color:#6C5CE7" />
+                                                        <stop offset="100%" style="stop-color:#00D2FF" />
+                                                    </linearGradient>
+                                                </defs>
+                                            </svg>
+                                            <div class="absolute text-center">
+                                                <span class="text-3xl font-bold text-white">92</span>
+                                                <span class="text-lg text-gray-400">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-center">
+                                            <p class="text-green-400 font-semibold text-lg" id="scoreLevel">高度可信</p>
+                                            <p class="text-gray-500 text-xs mt-1" id="scoreDesc">经过多源交叉验证</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 右侧：分析内容 -->
+                                <div class="md:col-span-8">
+                                    <div class="space-y-4">
+                                        <div class="bg-[#0B0F17]/50 rounded-xl p-4 card-hover">
+                                            <div class="flex items-center gap-2 mb-3">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                <span class="text-green-400 font-medium" id="verifiedPass">验证通过</span>
+                                                <span class="ml-auto text-green-400 text-sm font-semibold"
+                                                    id="verifiedScore">85%</span>
+                                            </div>
+                                            <p class="text-gray-400 text-sm" id="verifiedPassDesc">
+                                                核心事实经过权威来源交叉验证，包括专业机构报告和学术论文支持</p>
+                                        </div>
+
+                                        <div class="bg-[#0B0F17]/50 rounded-xl p-4 card-hover">
+                                            <div class="flex items-center gap-2 mb-3">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-400"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                                </svg>
+                                                <span class="text-yellow-400 font-medium" id="caution">需谨慎</span>
+                                                <span class="ml-auto text-yellow-400 text-sm font-semibold"
+                                                    id="cautionScore">60%</span>
+                                            </div>
+                                            <p class="text-gray-400 text-sm" id="cautionDesc">部分表述存在夸大成分，建议参考原始来源以获取完整信息
+                                            </p>
+                                        </div>
+
+                                        <div class="bg-[#0B0F17]/50 rounded-xl p-4 card-hover">
+                                            <div class="flex items-center gap-2 mb-3">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-400"
+                                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                <span class="text-blue-400 font-medium" id="infoNote">信息来源</span>
+                                                <span class="ml-auto text-blue-400 text-sm font-semibold"
+                                                    id="infoScore">95%</span>
+                                            </div>
+                                            <p class="text-gray-400 text-sm" id="infoNoteDesc">信息来源于多个独立渠道，包括官方数据和研究统计
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 下面：引用来源 -->
+                            <div class="border-t border-white/10 pt-6">
+                                <h4 class="text-white font-medium mb-4" id="referenceSources">引用来源</h4>
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <div class="bg-[#0B0F17]/50 rounded-xl p-4 source-card">
+                                        <div class="flex items-start gap-3">
+                                            <div class="w-2 h-2 rounded-full bg-[#6C5CE7] mt-2"></div>
+                                            <div class="flex-1">
+                                                <a href="#"
+                                                    class="text-blue-400 hover:text-blue-300 text-sm font-medium source-link"
+                                                    id="refSource1">权威研究机构报告</a>
+                                                <p class="text-gray-500 text-xs mt-1" id="refSource1Desc">可信度评级: 高</p>
+                                                <p class="text-gray-600 text-xs mt-1" id="refSource1Date">更新于 2024-01
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-[#0B0F17]/50 rounded-xl p-4 source-card">
+                                        <div class="flex items-start gap-3">
+                                            <div class="w-2 h-2 rounded-full bg-[#6C5CE7] mt-2"></div>
+                                            <div class="flex-1">
+                                                <a href="#"
+                                                    class="text-blue-400 hover:text-blue-300 text-sm font-medium source-link"
+                                                    id="refSource2">学术论文引用</a>
+                                                <p class="text-gray-500 text-xs mt-1" id="refSource2Desc">可信度评级: 高</p>
+                                                <p class="text-gray-600 text-xs mt-1" id="refSource2Date">发表时间: 2023-11
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-[#0B0F17]/50 rounded-xl p-4 source-card">
+                                        <div class="flex items-start gap-3">
+                                            <div class="w-2 h-2 rounded-full bg-white/30 mt-2"></div>
+                                            <div class="flex-1">
+                                                <a href="#"
+                                                    class="text-blue-400 hover:text-blue-300 text-sm font-medium source-link"
+                                                    id="refSource3">媒体报道</a>
+                                                <p class="text-gray-500 text-xs mt-1" id="refSource3Desc">可信度评级: 中</p>
+                                                <p class="text-gray-600 text-xs mt-1" id="refSource3Date">发布时间: 2024-02
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-center mt-6">
+                                <button id="reAnalyzeBtn"
+                                    class="px-6 py-3 rounded-xl bg-white/10 text-white font-medium hover:bg-white/20 transition-colors border border-white/10 btn-secondary">
+                                    重新分析
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-12 mt-16">
+                    <div class="text-center stat-card scroll-reveal" style="transition-delay: 0.1s">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text" data-count="50" data-suffix="K+">50K+
+                        </div>
+                        <div class="text-gray-400 text-sm mt-2" id="statsAnalyzed">已分析信息</div>
+                    </div>
+                    <div class="text-center stat-card scroll-reveal" style="transition-delay: 0.2s">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text" data-count="98" data-suffix="%">98%
+                        </div>
+                        <div class="text-gray-400 text-sm mt-2" id="statsAccuracy">准确率</div>
+                    </div>
+                    <div class="text-center stat-card scroll-reveal" style="transition-delay: 0.3s">
+                        <div class="text-3xl md:text-4xl font-bold gradient-text" data-count="50" data-suffix="ms">50ms
+                        </div>
+                        <div class="text-gray-400 text-sm mt-2" id="statsResponse">平均响应</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const languageSwitcher = document.getElementById('languageSwitcher');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const claimInput = document.getElementById('claimInput');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const inputTypeBtns = document.querySelectorAll('.input-type-btn');
+
+        const translations = {
+            'zh-CN': {
+                heroTitle1: '从噪音中',
+                heroTitle2: '分离真相',
+                heroTitle3: '。',
+                heroDescription: 'AI驱动的信息真实性验证平台，帮助您辨别育儿、健康、教育等领域的网络信息。',
+                inputPlaceholder: '在此粘贴任何声明、文章、网址或视频标题...',
+                inputTypeText: '文字',
+                inputTypeUrl: '网址',
+                inputTypeArticle: '文章',
+                inputTypeVideo: '视频标题',
+                analyzeButton: '分析声明',
+                disclaimer: '我们不对抗内容。我们只澄清事实。',
+                statsAnalyzed: '已分析信息',
+                statsAccuracy: '准确率',
+                statsResponse: '平均响应',
+                dropZoneTitle: '拖拽文件到此处上传',
+                dropZoneDesc: '支持 .txt, .md, .pdf, .docx 文件，或直接粘贴文本',
+                browseButton: '浏览文件',
+                uploadSuccess: '文件上传成功',
+                analysisTitle: 'AI分析中...',
+                analysisStep1: '思考中...',
+                analysisStep2: '搜索中...',
+                analysisStep3: '验证中...',
+                analysisStep4: '交叉比对...',
+                analysisStep5: '生成结果...',
+                resultTitle: '分析结果',
+                verifiedBadge: '已验证',
+                credibilityLabel: '可信度:',
+                originalClaimLabel: '原始声明:',
+                verifiedPass: '验证通过',
+                verifiedPassDesc: '核心事实经过权威来源交叉验证，包括专业机构报告和学术论文支持',
+                verifiedScore: '85%',
+                caution: '需谨慎',
+                cautionDesc: '部分表述存在夸大成分，建议参考原始来源以获取完整信息',
+                cautionScore: '60%',
+                authenticityScoreLabel: '真实性评分',
+                scoreLevel: '高度可信',
+                scoreDesc: '经过多源交叉验证',
+                infoNote: '信息来源',
+                infoScore: '95%',
+                infoNoteDesc: '信息来源于多个独立渠道，包括官方数据和研究统计',
+                referenceSources: '引用来源',
+                reAnalyzeButton: '重新分析',
+                refSource1: '权威研究机构报告',
+                refSource1Desc: '可信度评级: 高',
+                refSource1Date: '更新于 2024-01',
+                refSource2: '学术论文引用',
+                refSource2Desc: '可信度评级: 高',
+                refSource2Date: '发表时间: 2023-11',
+                refSource3: '媒体报道',
+                refSource3Desc: '可信度评级: 中',
+                refSource3Date: '发布时间: 2024-02'
+            },
+            en: {
+                heroTitle1: 'Separate ',
+                heroTitle2: 'Facts',
+                heroTitle3: ' from Noise.',
+                heroDescription: 'AI-powered truth verification platform to help you identify credible information in parenting, health, education and more.',
+                inputPlaceholder: 'Paste any claim, article, URL or video title here...',
+                inputTypeText: 'Text',
+                inputTypeUrl: 'URL',
+                inputTypeArticle: 'Article',
+                inputTypeVideo: 'Video',
+                analyzeButton: 'Analyze Claim',
+                disclaimer: 'We don\'t fight content. We clarify it.',
+                statsAnalyzed: 'Analyzed',
+                statsAccuracy: 'Accuracy',
+                statsResponse: 'Avg Response',
+                dropZoneTitle: 'Drag files here to upload',
+                dropZoneDesc: 'Supports .txt, .md, .pdf, .docx files, or paste text directly',
+                browseButton: 'Browse Files',
+                uploadSuccess: 'File uploaded successfully',
+                analysisTitle: 'AI Analyzing...',
+                analysisStep1: 'Thinking...',
+                analysisStep2: 'Searching...',
+                analysisStep3: 'Checking...',
+                analysisStep4: 'Cross Reference...',
+                analysisStep5: 'Generate Result...',
+                resultTitle: 'Analysis Result',
+                verifiedBadge: 'Verified',
+                credibilityLabel: 'Credibility:',
+                originalClaimLabel: 'Original Claim:',
+                verifiedPass: 'Verified',
+                verifiedPassDesc: 'Core facts cross-verified by authoritative sources, including professional institution reports and academic papers',
+                verifiedScore: '85%',
+                caution: 'Caution',
+                cautionDesc: 'Some statements may be exaggerated, please refer to original sources for complete information',
+                cautionScore: '60%',
+                authenticityScoreLabel: 'Authenticity Score',
+                scoreLevel: 'Highly Credible',
+                scoreDesc: 'Cross-verified by multiple sources',
+                infoNote: 'Information Source',
+                infoScore: '95%',
+                infoNoteDesc: 'Information sourced from multiple independent channels, including official data and research statistics',
+                referenceSources: 'Citation Sources',
+                reAnalyzeButton: 'Re-analyze',
+                refSource1: 'Authoritative Research Report',
+                refSource1Desc: 'Credibility: High',
+                refSource1Date: 'Updated Jan 2024',
+                refSource2: 'Academic Paper Citation',
+                refSource2Desc: 'Credibility: High',
+                refSource2Date: 'Published Nov 2023',
+                refSource3: 'Media Report',
+                refSource3Desc: 'Credibility: Medium',
+                refSource3Date: 'Published Feb 2024'
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'zh-CN';
+        let selectedInputType = 'text';
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+        });
+
+        languageSwitcher.addEventListener('change', (e) => {
+            currentLang = e.target.value;
+            localStorage.setItem('lang', currentLang);
+            updateLanguage(currentLang);
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        inputTypeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                inputTypeBtns.forEach(b => {
+                    b.classList.remove('bg-[#6C5CE7]/20', 'border-[#6C5CE7]/50', 'text-white');
+                    b.classList.add('text-gray-400', 'border-white/10');
+                });
+                btn.classList.remove('text-gray-400', 'border-white/10');
+                btn.classList.add('bg-[#6C5CE7]/20', 'border-[#6C5CE7]/50', 'text-white');
+                selectedInputType = btn.dataset.type;
+            });
+        });
+
+        const analysisAnimation = document.getElementById('analysisAnimation');
+        const analysisStep = document.getElementById('analysisStep');
+        const progressBar = document.getElementById('progressBar');
+        const stepDots = document.querySelectorAll('.step-dot');
+        const analysisResult = document.getElementById('analysisResult');
+        const resultClaim = document.getElementById('resultClaim');
+
+        analyzeBtn.addEventListener('click', () => {
+            const content = claimInput.value.trim();
+            if (!content) {
+                claimInput.focus();
+                return;
+            }
+            startAnalysisAnimation();
+        });
+
+        function startAnalysisAnimation() {
+            analyzeBtn.disabled = true;
+            analyzeBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            analysisAnimation.classList.remove('hidden');
+            analysisResult.classList.add('hidden');
+
+            const steps = [
+                { text: translations[currentLang].analysisStep1, duration: 1000 },
+                { text: translations[currentLang].analysisStep2, duration: 1000 },
+                { text: translations[currentLang].analysisStep3, duration: 1000 },
+                { text: translations[currentLang].analysisStep4, duration: 1000 },
+                { text: translations[currentLang].analysisStep5, duration: 1000 }
+            ];
+
+            stepDots.forEach(dot => dot.classList.remove('active'));
+            progressBar.style.width = '0%';
+
+            let currentStep = 0;
+            let totalProgress = 0;
+
+            function runStep() {
+                if (currentStep >= steps.length) {
+                    setTimeout(() => {
+                        analysisAnimation.classList.add('hidden');
+                        analysisResult.classList.remove('hidden');
+                        resultClaim.textContent = claimInput.value.trim().substring(0, 200) + (claimInput.value.length > 200 ? '...' : '');
+                        analyzeBtn.disabled = false;
+                        analyzeBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    }, 500);
+                    return;
+                }
+
+                const step = steps[currentStep];
+                analysisStep.textContent = step.text;
+                analysisStep.classList.remove('animate-fade-in');
+                void analysisStep.offsetWidth;
+                analysisStep.classList.add('animate-fade-in');
+
+                stepDots[currentStep].classList.add('active');
+                if (currentStep > 0) {
+                    stepDots[currentStep - 1].classList.add('active');
+                }
+
+                totalProgress = ((currentStep + 1) / steps.length) * 100;
+                progressBar.style.width = totalProgress + '%';
+
+                currentStep++;
+                setTimeout(runStep, step.duration);
+            }
+
+            runStep();
+        }
+
+        const reAnalyzeBtn = document.getElementById('reAnalyzeBtn');
+        reAnalyzeBtn.addEventListener('click', () => {
+            analysisResult.classList.add('hidden');
+            claimInput.value = '';
+            claimInput.focus();
+        });
+
+        function updateLanguage(lang) {
+            document.documentElement.lang = lang;
+
+            const navLinks = document.querySelectorAll('nav a');
+            if (lang === 'en') {
+                navLinks[0].textContent = 'Home';
+                navLinks[1].textContent = 'Analyze';
+                navLinks[2].textContent = 'Reports';
+                navLinks[3].textContent = 'Home';
+                navLinks[4].textContent = 'Analyze';
+                navLinks[5].textContent = 'Reports';
+                document.title = 'TruthCheck | AI Fact Checker';
+            } else {
+                navLinks[0].textContent = '首页';
+                navLinks[1].textContent = '分析';
+                navLinks[2].textContent = '报告';
+                navLinks[3].textContent = '首页';
+                navLinks[4].textContent = '分析';
+                navLinks[5].textContent = '报告';
+                document.title = 'TruthCheck | 求真网';
+            }
+
+            document.querySelector('h1 span:first-child').textContent = translations[lang].heroTitle1;
+            document.querySelector('h1 span:nth-child(2)').textContent = translations[lang].heroTitle2;
+            document.querySelector('h1 span:last-child').textContent = translations[lang].heroTitle3;
+            document.querySelector('p.text-gray-400').textContent = translations[lang].heroDescription;
+            claimInput.placeholder = translations[lang].inputPlaceholder;
+            document.querySelectorAll('.input-type-btn .btn-text')[0].textContent = translations[lang].inputTypeText;
+            document.querySelectorAll('.input-type-btn .btn-text')[1].textContent = translations[lang].inputTypeUrl;
+            document.querySelectorAll('.input-type-btn .btn-text')[2].textContent = translations[lang].inputTypeArticle;
+            document.querySelectorAll('.input-type-btn .btn-text')[3].textContent = translations[lang].inputTypeVideo;
+            analyzeBtn.querySelector('.btn-text').textContent = translations[lang].analyzeButton;
+            document.querySelectorAll('p.text-gray-500')[0].textContent = translations[lang].disclaimer;
+
+            const statsAnalyzed = document.getElementById('statsAnalyzed');
+            const statsAccuracy = document.getElementById('statsAccuracy');
+            const statsResponse = document.getElementById('statsResponse');
+            if (statsAnalyzed) statsAnalyzed.textContent = translations[lang].statsAnalyzed;
+            if (statsAccuracy) statsAccuracy.textContent = translations[lang].statsAccuracy;
+            if (statsResponse) statsResponse.textContent = translations[lang].statsResponse;
+
+            const dropZoneEl = document.getElementById('dropZone');
+            if (dropZoneEl) {
+                const dropZoneTexts = dropZoneEl.querySelectorAll('p');
+                if (dropZoneTexts.length >= 2) {
+                    dropZoneTexts[0].textContent = translations[lang].dropZoneTitle;
+                    dropZoneTexts[1].textContent = translations[lang].dropZoneDesc;
+                }
+            }
+            const browseBtnEl = document.getElementById('browseBtn');
+            if (browseBtnEl) browseBtnEl.textContent = translations[lang].browseButton;
+
+            const analysisTitleEl = document.getElementById('analysisTitle');
+            if (analysisTitleEl) analysisTitleEl.textContent = translations[lang].analysisTitle;
+            const analysisStepEl = document.getElementById('analysisStep');
+            if (analysisStepEl) analysisStepEl.textContent = translations[lang].analysisStep1;
+
+            const uploadFileNameEl = document.getElementById('uploadFileName');
+            if (uploadFileNameEl) uploadFileNameEl.textContent = translations[lang].uploadSuccess;
+
+            const resultTitleEl = document.getElementById('resultTitle');
+            if (resultTitleEl) resultTitleEl.textContent = translations[lang].resultTitle;
+            const verifiedBadgeEl = document.getElementById('verifiedBadge');
+            if (verifiedBadgeEl) verifiedBadgeEl.textContent = translations[lang].verifiedBadge;
+            const originalClaimLabelEl = document.getElementById('originalClaimLabel');
+            if (originalClaimLabelEl) originalClaimLabelEl.textContent = translations[lang].originalClaimLabel;
+
+            const authenticityScoreLabelEl = document.getElementById('authenticityScoreLabel');
+            if (authenticityScoreLabelEl) authenticityScoreLabelEl.textContent = translations[lang].authenticityScoreLabel;
+            const scoreLevelEl = document.getElementById('scoreLevel');
+            if (scoreLevelEl) scoreLevelEl.textContent = translations[lang].scoreLevel;
+            const scoreDescEl = document.getElementById('scoreDesc');
+            if (scoreDescEl) scoreDescEl.textContent = translations[lang].scoreDesc;
+
+            const verifiedPassEl = document.getElementById('verifiedPass');
+            if (verifiedPassEl) verifiedPassEl.textContent = translations[lang].verifiedPass;
+            const verifiedPassDescEl = document.getElementById('verifiedPassDesc');
+            if (verifiedPassDescEl) verifiedPassDescEl.textContent = translations[lang].verifiedPassDesc;
+            const verifiedScoreEl = document.getElementById('verifiedScore');
+            if (verifiedScoreEl) verifiedScoreEl.textContent = translations[lang].verifiedScore;
+
+            const cautionEl = document.getElementById('caution');
+            if (cautionEl) cautionEl.textContent = translations[lang].caution;
+            const cautionDescEl = document.getElementById('cautionDesc');
+            if (cautionDescEl) cautionDescEl.textContent = translations[lang].cautionDesc;
+            const cautionScoreEl = document.getElementById('cautionScore');
+            if (cautionScoreEl) cautionScoreEl.textContent = translations[lang].cautionScore;
+
+            const infoNoteEl = document.getElementById('infoNote');
+            if (infoNoteEl) infoNoteEl.textContent = translations[lang].infoNote;
+            const infoScoreEl = document.getElementById('infoScore');
+            if (infoScoreEl) infoScoreEl.textContent = translations[lang].infoScore;
+            const infoNoteDescEl = document.getElementById('infoNoteDesc');
+            if (infoNoteDescEl) infoNoteDescEl.textContent = translations[lang].infoNoteDesc;
+
+            const referenceSourcesEl = document.getElementById('referenceSources');
+            if (referenceSourcesEl) referenceSourcesEl.textContent = translations[lang].referenceSources;
+            const reAnalyzeBtnEl = document.getElementById('reAnalyzeBtn');
+            if (reAnalyzeBtnEl) reAnalyzeBtnEl.textContent = translations[lang].reAnalyzeButton;
+
+            const refSource1El = document.getElementById('refSource1');
+            if (refSource1El) refSource1El.textContent = translations[lang].refSource1;
+            const refSource1DescEl = document.getElementById('refSource1Desc');
+            if (refSource1DescEl) refSource1DescEl.textContent = translations[lang].refSource1Desc;
+            const refSource1DateEl = document.getElementById('refSource1Date');
+            if (refSource1DateEl) refSource1DateEl.textContent = translations[lang].refSource1Date;
+            const refSource2El = document.getElementById('refSource2');
+            if (refSource2El) refSource2El.textContent = translations[lang].refSource2;
+            const refSource2DescEl = document.getElementById('refSource2Desc');
+            if (refSource2DescEl) refSource2DescEl.textContent = translations[lang].refSource2Desc;
+            const refSource2DateEl = document.getElementById('refSource2Date');
+            if (refSource2DateEl) refSource2DateEl.textContent = translations[lang].refSource2Date;
+            const refSource3El = document.getElementById('refSource3');
+            if (refSource3El) refSource3El.textContent = translations[lang].refSource3;
+            const refSource3DescEl = document.getElementById('refSource3Desc');
+            if (refSource3DescEl) refSource3DescEl.textContent = translations[lang].refSource3Desc;
+            const refSource3DateEl = document.getElementById('refSource3Date');
+            if (refSource3DateEl) refSource3DateEl.textContent = translations[lang].refSource3Date;
+        }
+
+        const savedLang = localStorage.getItem('lang') || 'zh-CN';
+        languageSwitcher.value = savedLang;
+        updateLanguage(savedLang);
+
+        inputTypeBtns[0].click();
+
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const browseBtn = document.getElementById('browseBtn');
+        const uploadPreview = document.getElementById('uploadPreview');
+        const uploadFileName = document.getElementById('uploadFileName');
+        const clearUpload = document.getElementById('clearUpload');
+
+        browseBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        dropZone.addEventListener('click', (e) => {
+            if (!claimInput.contains(e.target) && !browseBtn.contains(e.target)) {
+                fileInput.click();
+            }
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        clearUpload.addEventListener('click', () => {
+            uploadPreview.classList.add('hidden');
+            claimInput.value = '';
+            fileInput.value = '';
+        });
+
+        claimInput.addEventListener('paste', (e) => {
+            uploadPreview.classList.add('hidden');
+        });
+
+        claimInput.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        claimInput.addEventListener('focus', (e) => {
+            e.stopPropagation();
+        });
+
+        function handleFile(file) {
+            const validExtensions = ['.txt', '.md'];
+            const isValidExtension = validExtensions.some(ext => file.name.toLowerCase().endsWith(ext));
+            const isValidType = file.type.includes('text');
+
+            if (!isValidExtension && !isValidType) {
+                uploadFileName.textContent = '不支持的文件格式，仅支持 .txt, .md 文本文件';
+                uploadPreview.classList.remove('hidden');
+                uploadPreview.classList.add('bg-red-500/10', 'border-red-500/30');
+                uploadPreview.classList.remove('bg-green-500/10', 'border-green-500/30');
+                setTimeout(() => {
+                    uploadPreview.classList.add('hidden');
+                }, 3000);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                claimInput.value = e.target.result;
+                uploadFileName.textContent = translations[currentLang].uploadSuccess + ': ' + file.name;
+                uploadPreview.classList.remove('hidden');
+                uploadPreview.classList.remove('bg-red-500/10', 'border-red-500/30');
+                uploadPreview.classList.add('bg-green-500/10', 'border-green-500/30');
+            };
+
+            reader.readAsText(file);
+        }
+
+        // ===== 滚动动画初始化 =====
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+
+                    // 如果是统计数字，执行数字增长动画
+                    const countElement = entry.target.querySelector('[data-count]');
+                    if (countElement && !countElement.classList.contains('counted')) {
+                        animateCount(countElement);
+                        countElement.classList.add('counted');
+                    }
+
+                    // 解绑观察，防止重复触发
+                    scrollObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // 添加动画类并观察所有滚动动画元素
+        document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale').forEach(el => {
+            el.classList.add('reveal-animation');
+            scrollObserver.observe(el);
+        });
+
+        // ===== 数字增长动画 =====
+        function animateCount(element) {
+            const count = parseInt(element.dataset.count);
+            const suffix = element.dataset.suffix || '';
+            const duration = 2000; // 2秒动画
+            const steps = 60;
+            const increment = count / steps;
+            let current = 0;
+            let step = 0;
+
+            const timer = setInterval(() => {
+                step++;
+                current = Math.min(Math.round(increment * step), count);
+
+                // 根据不同的后缀格式化数字
+                if (suffix === 'K+') {
+                    element.textContent = current + 'K+';
+                } else if (suffix === '%') {
+                    element.textContent = current + '%';
+                } else if (suffix === 'ms') {
+                    element.textContent = current + 'ms';
+                } else {
+                    element.textContent = current + suffix;
+                }
+
+                if (step >= steps) {
+                    clearInterval(timer);
+                    // 确保最终值正确
+                    if (suffix === 'K+') {
+                        element.textContent = count + 'K+';
+                    } else if (suffix === '%') {
+                        element.textContent = count + '%';
+                    } else if (suffix === 'ms') {
+                        element.textContent = count + 'ms';
+                    }
+                }
+            }, duration / steps);
+        }
+
+        // ===== 页面加载时触发表情动画 =====
+        window.addEventListener('load', () => {
+            // 延迟触发动画，确保DOM完全加载
+            setTimeout(() => {
+                document.querySelectorAll('.scroll-reveal, .scroll-reveal-scale').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight) {
+                        el.classList.add('revealed');
+
+                        // 触发动画数字
+                        const countElement = el.querySelector('[data-count]');
+                        if (countElement && !countElement.classList.contains('counted')) {
+                            animateCount(countElement);
+                            countElement.classList.add('counted');
+                        }
+                    }
+                });
+            }, 100);
+        });
+
+        // ===== 背景渐变视差效果 =====
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    const gradientOrbs = document.querySelectorAll('.gradient-orb');
+
+                    gradientOrbs.forEach((orb, index) => {
+                        const speed = (index + 1) * 0.05;
+                        orb.style.transform = `translateY(${scrolled * speed}px)`;
+                    });
+
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+    </script>
+</body>
+
+</html>
